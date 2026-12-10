@@ -56,15 +56,9 @@ go-gitter sync -g work     # sync only a specific group
 go-gitter sync -p          # pull from current branch
 ```
 
-When syncing with `-p`, the tool will pull from the current branch's upstream. Non-standard branches (not main/master) are flagged with a warning.
+By default, `sync` reports repositories as **fetched** and leaves the checked-out branches unchanged. With `--pull` (`-p`), it pulls from each current branch's upstream and reports successful pulls as **pulled**. Non-standard branches (not main/master) are flagged with a warning.
 
-Example output:
-```
-Syncing 2 repository(s) in parallel...
-
-✓ myrepo (main) pulled changes
-⚠ myrepo2 (feature-branch) 3 update(s) available
-```
+In an interactive terminal, the dashboard stays open after the run so you can scroll through the results. Press `q` or `Enter` to close it and print the final summary and any error details. Redirected output finishes without prompting.
 
 ### Remove a repository
 
